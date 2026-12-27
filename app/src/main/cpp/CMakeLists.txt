@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(grain CXX)
+add_library(grain SHARED grain_core.cpp jni.cpp)
+target_compile_options(grain PRIVATE -O3 -ffast-math)
+target_link_libraries(grain log)
+target_link_options(grain PRIVATE "-Wl,-z,max-page-size=16384")
